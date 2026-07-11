@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Awareness</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#fff0f6;
+    height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:250px;
+    background:#ff4da6;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar button{
+    width:100%;
+    margin-bottom:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#ff4da6;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.sidebar button:hover{
+    background:#ffe6f2;
+}
+
+/* Konten */
+
+.content{
+    flex:1;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:#ff4da6;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#ff4da6;
+    margin-bottom:15px;
+}
+
+ul{
+    margin-left:20px;
+}
+
+li{
+    margin-bottom:10px;
+}
+
+.action{
+    margin-top:20px;
+    background:#ff4da6;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+footer{
+    margin-top:30px;
+    color:gray;
+}
+
+</style>
+
+<script>
+
+function tampilkan(menu){
+
+let isi=document.getElementById("isi");
+
+if(menu=="beranda"){
+isi.innerHTML=`
+<h1>🛡️ Cyber Security Awareness</h1>
+
+<p>
+Website ini membantu meningkatkan kesadaran
+terhadap keamanan data digital dan ancaman siber.
+</p>
+
+<br>
+
+<p>
+Pilih menu di sebelah kiri untuk mempelajari
+materi keamanan digital.
+</p>
+`;
+}
+
+if(menu=="artikel"){
+isi.innerHTML=`
+<h2>📖 Artikel Keamanan</h2>
+
+<p>
+Keamanan adalah hal penting yang harus diperhatikan dalam kehidupan sehari-hari, baik di rumah,
+ sekolah, maupun tempat kerja. Dengan menjaga keamanan, kita dapat melindungi diri sendiri,
+  orang lain, dan barang-barang berharga dari berbagai risiko seperti pencurian, kecelakaan, 
+  atau tindakan yang merugikan. Beberapa cara sederhana untuk menjaga keamanan adalah 
+  mengunci pintu dan jendela saat meninggalkan rumah, tidak membagikan informasi pribadi 
+  kepada orang yang tidak dikenal, serta selalu berhati-hati saat menggunakan internet. 
+  Dengan menerapkan kebiasaan yang baik, keamanan dapat terjaga sehingga kita dapat beraktivitas
+dengan lebih nyaman dan tenang.
+</p>
+`;
+}
+
+if(menu=="tips"){
+isi.innerHTML=`
+<h2>💡 Tips Keamanan Digital</h2>
+
+<ul>
+Keamanan digital sangat penting untuk melindungi data dan informasi pribadi dari ancaman di internet. 
+Gunakan kata sandi yang kuat dan berbeda untuk setiap akun, serta aktifkan verifikasi dua langkah (2FA) 
+agar akun lebih aman. Hindari mengklik tautan atau mengunduh file dari sumber yang tidak dikenal
+karena dapat mengandung malware atau virus. Selain itu, selalu perbarui aplikasi dan
+sistem perangkat secara berkala untuk menutup celah keamanan. Dengan menerapkan langkah-langkah sederhana ini, 
+Anda dapat mengurangi risiko
+kejahatan siber dan menjaga keamanan data pribadi saat beraktivitas di dunia digital. 🔒
+</ul>
+`;
+}
+
+if(menu=="phishing"){
+isi.innerHTML=`
+<h2>🎣 Simulasi Phishing</h2>
+
+<p>
+"Selamat! Anda memenangkan Rp10 juta.
+Klik link berikut untuk mengambil hadiah."
+</p>
+
+<br>
+
+<button class="action"
+onclick="alert('⚠️ Ini adalah simulasi phishing. Jangan klik link mencurigakan!')">
+Klik Link
+</button>
+`;
+}
+
+if(menu=="kuis"){
+isi.innerHTML=`
+<h2>❓ Kuis Keamanan Siber</h2>
+
+<p>
+Apa yang harus dilakukan jika menerima email
+yang meminta password akun?
+</p>
+
+<br>
+
+<input type="radio" name="quiz" value="salah">
+Memberikan password
+
+<br><br>
+
+<input type="radio" name="quiz" value="salah">
+Mengklik link pada email
+
+<br><br>
+
+<input type="radio" name="quiz" value="benar">
+Mengabaikan email dan menghubungi layanan resmi
+
+<br><br>
+
+<button class="action"
+onclick="cekJawaban()">
+Cek Jawaban
+</button>
+`;
+}
+
+}
+
+function cekJawaban(){
+
+let jawab=document.querySelector('input[name="quiz"]:checked');
+
+if(!jawab){
+alert("Pilih jawaban terlebih dahulu!");
+return;
+}
+
+if(jawab.value=="benar"){
+alert("✅ Jawaban Benar!");
+}
+else{
+alert("❌ Jawaban Salah!");
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>🌸 Menu</h2>
+
+<button onclick="tampilkan('beranda')">🏠 Beranda</button>
+
+<button onclick="tampilkan('artikel')">📖 Artikel</button>
+
+<button onclick="tampilkan('tips')">💡 Tips</button>
+
+<button onclick="tampilkan('phishing')">🎣 Phishing</button>
+
+<button onclick="tampilkan('kuis')">❓ Kuis</button>
+
+</div>
+
+<div class="content">
+
+<div class="card" id="isi">
+
+<h1>🛡️ Cyber Security Awareness</h1>
+
+<p>
+Website edukasi keamanan digital dengan tampilan modern.
+Klik menu di sebelah kiri untuk melihat materi.
+</p>
+
+</div>
+
+<footer>
+Nama : Yunia Zaituni | NIM : 2402310142
+</footer>
+
+</div>
+
+</body>
+</html>
